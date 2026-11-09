@@ -34,13 +34,11 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('kotas', function (Blueprint $table) {
-            $table->dropForeignKey(['daerah_id']);
-            $table->dropColumn('daerah_id');
+            $table->dropConstrainedForeignId('daerah_id');
         });
 
         Schema::table('kabupatens', function (Blueprint $table) {
-            $table->dropForeignKey(['daerah_id']);
-            $table->dropColumn('daerah_id');
+            $table->dropConstrainedForeignId('daerah_id');
         });
 
         Schema::dropIfExists('daerahs');

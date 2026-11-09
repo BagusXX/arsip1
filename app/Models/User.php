@@ -23,9 +23,8 @@ class User extends Authenticatable
         'email',
         'password',
         'daerah_id',
-        'is_approved',
+        'status',
         'is_main_admin',
-        'is_rejected',
     ];
 
     /**
@@ -48,9 +47,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
-            'is_approved' => 'boolean',
             'is_main_admin' => 'boolean',
-            'is_rejected' => 'boolean',
         ];
     }
 

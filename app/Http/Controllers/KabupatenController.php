@@ -15,7 +15,17 @@ class KabupatenController extends Controller
      */
     public function index(): View
     {
-        $kabupatens = Kabupaten::latest()->paginate(10);
+        $user = auth()->user();
+        
+        // Admin utama bisa lihat semua, user biasa hanya daerah mereka
+        if ($user->is_main_admin) {
+            $kabupatens = Kabupaten::latest()->paginate(10);
+        } else {
+            $kabupatens = Kabupaten::where('daerah_id', $user->daerah_id)
+                ->latest()
+                ->paginate(10);
+        }
+        
         return view('kabupaten.index', compact('kabupatens'));
     }
 
@@ -32,7 +42,15 @@ class KabupatenController extends Controller
      */
     public function store(KabupatenStoreRequest $request): RedirectResponse
     {
-        Kabupaten::create($request->validated());
+        $user = auth()->user();
+        $data = $request->validated();
+
+        // Auto-set daerah_id untuk user biasa
+        if (!$user->is_main_admin) {
+            $data['daerah_id'] = $user->daerah_id;
+        }
+
+        Kabupaten::create($data);
 
         return redirect()->route('kabupaten.index')
             ->with('success', 'Kabupaten berhasil ditambahkan.');
@@ -43,6 +61,8 @@ class KabupatenController extends Controller
      */
     public function edit(Kabupaten $kabupaten): View
     {
+        // Authorization check
+        $this->authorizeKabupaten($kabupaten);
         return view('kabupaten.edit', compact('kabupaten'));
     }
 
@@ -51,7 +71,18 @@ class KabupatenController extends Controller
      */
     public function update(KabupatenUpdateRequest $request, Kabupaten $kabupaten): RedirectResponse
     {
-        $kabupaten->update($request->validated());
+        // Authorization check
+        $this->authorizeKabupaten($kabupaten);
+        
+        $data = $request->validated();
+        
+        // Admin utama bisa ubah daerah_id, user biasa tidak
+        $user = auth()->user();
+        if (!$user->is_main_admin) {
+            unset($data['daerah_id']);
+        }
+
+        $kabupaten->update($data);
 
         return redirect()->route('kabupaten.index')
             ->with('success', 'Kabupaten berhasil diubah.');
@@ -62,9 +93,30 @@ class KabupatenController extends Controller
      */
     public function destroy(Kabupaten $kabupaten): RedirectResponse
     {
+        // Authorization check
+        $this->authorizeKabupaten($kabupaten);
+
         $kabupaten->delete();
 
         return redirect()->route('kabupaten.index')
             ->with('success', 'Kabupaten berhasil dihapus.');
+    }
+
+    /**
+     * Check if user has permission to access this kabupaten
+     */
+    private function authorizeKabupaten(Kabupaten $kabupaten): void
+    {
+        $user = auth()->user();
+        
+        // Admin utama bisa akses semua
+        if ($user->is_main_admin) {
+            return;
+        }
+
+        // User biasa hanya bisa akses daerah mereka
+        if ($kabupaten->daerah_id !== $user->daerah_id) {
+            abort(403, 'Anda tidak memiliki akses ke kabupaten ini.');
+        }
     }
 }

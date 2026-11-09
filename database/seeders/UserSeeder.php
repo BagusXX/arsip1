@@ -22,9 +22,8 @@ class UserSeeder extends Seeder
                 'email' => 'admin@localhost',
                 'password' => bcrypt('admin123'),
                 'daerah_id' => null,
-                'is_approved' => true,
+                'status' => 'approved',
                 'is_main_admin' => true,
-                'is_rejected' => false,
             ]);
             $this->command->info('✅ Admin Utama (admin@localhost) berhasil dibuat!');
         } else {
@@ -38,9 +37,8 @@ class UserSeeder extends Seeder
                 'email' => 'admin@gmail.com',
                 'password' => bcrypt('password'),
                 'daerah_id' => null,
-                'is_approved' => true,
+                'status' => 'approved',
                 'is_main_admin' => true,
-                'is_rejected' => false,
             ]);
             $this->command->info('✅ Admin Secondary (admin@gmail.com) berhasil dibuat!');
         } else {
@@ -54,9 +52,8 @@ class UserSeeder extends Seeder
                 'email' => 'test@example.com',
                 'password' => bcrypt('password'),
                 'daerah_id' => null,
-                'is_approved' => true,
+                'status' => 'approved',
                 'is_main_admin' => false,
-                'is_rejected' => false,
             ]);
             $this->command->info('✅ Test User (test@example.com) berhasil dibuat!');
         } else {

@@ -17,7 +17,13 @@ class LaporanKegiatanController extends Controller
             $bulan = Carbon::now()->format('Y-m');
         }
 
+        $user = auth()->user();
         $daerahId = $request->query('daerah');
+
+        // User biasa hanya bisa lihat daerah mereka
+        if (!$user->is_main_admin) {
+            $daerahId = $user->daerah_id;
+        }
 
         $baseQuery = Kegiatan::query()
             ->where('bulan', $bulan)
@@ -38,7 +44,12 @@ class LaporanKegiatanController extends Controller
         $totalPeserta = (int) (clone $baseQuery)->sum('jumlah_peserta');
         $totalAnggaran = (int) (clone $baseQuery)->sum('anggaran');
 
-        $daerahs = Daerah::orderBy('nama')->get();
+        // Admin bisa lihat semua daerah, user biasa hanya daerah mereka
+        if ($user->is_main_admin) {
+            $daerahs = Daerah::orderBy('nama')->get();
+        } else {
+            $daerahs = Daerah::where('id', $user->daerah_id)->get();
+        }
 
         if ($request->ajax()) {
             return view('laporan.partials.kegiatan_list', compact('kegiatans', 'bulan', 'daerahId'));

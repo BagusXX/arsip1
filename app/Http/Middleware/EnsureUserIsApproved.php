@@ -20,8 +20,8 @@ class EnsureUserIsApproved
             return $next($request);
         }
 
-        // allow access to approval.pending and approval.rejected routes without approval check
-        if ($request->routeIs('approval.pending', 'approval.rejected')) {
+        // allow access to approval.pending route without approval check
+        if ($request->routeIs('approval.pending')) {
             return $next($request);
         }
 
@@ -30,13 +30,17 @@ class EnsureUserIsApproved
             return $next($request);
         }
 
-        // if user is rejected, redirect to rejection page
-        if (auth()->user()->is_rejected) {
-            return redirect()->route('approval.rejected');
+        // allow access to kegiatan-related routes (rencana and monitoring) even while pending approval
+        // This allows users to work on kegiatan while waiting for admin approval
+        if ($request->routeIs('rencana.index', 'rencana.store', 'rencana.edit', 'rencana.update', 'rencana.markAsReady', 'rencana.destroy', 
+            'monitoring.kegiatan', 'monitoring.kegiatan.store', 'monitoring.kegiatan.index', 'monitoring.kegiatan.edit', 'monitoring.kegiatan.update', 
+            'monitoring.kegiatan.data', 'monitoring.kegiatan.photos', 'monitoring.kegiatan.uploadPhoto', 'monitoring.kegiatan.deletePhoto', 
+            'monitoring.kegiatan.markAsRealized', 'monitoring.kegiatan.destroy', 'laporan.kegiatan')) {
+            return $next($request);
         }
 
         // if user is not approved, redirect to pending approval page
-        if (!auth()->user()->is_approved) {
+        if (auth()->user()->status !== 'approved') {
             return redirect()->route('approval.pending');
         }
 

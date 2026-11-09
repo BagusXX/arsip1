@@ -47,59 +47,14 @@
                         <h3 class="font-bold text-lg text-gray-800 mb-1">✏️ Buat Rencana Kegiatan Baru</h3>
                         <p class="text-sm text-gray-600">Isi form untuk membuat rencana kegiatan</p>
                     </div>
-                    <a href="{{ route('rencana.create') }}"
+                    <a href="{{ route('rencana.index') }}"
                         class="px-6 py-2.5 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-lg hover:shadow-lg font-bold transition">
                         ➕ Buat Rencana
                     </a>
                 </div>
             </div>
 
-            <!-- Rencana List -->
-            @if ($rencanas->count() > 0)
-                <div class="bg-blue-50 border-l-4 border-blue-400 rounded-r-lg p-6 mb-6">
-                    <p class="text-sm text-blue-900"><strong>ℹ️ Info:</strong> Rencana kegiatan Anda di bawah ini sudah tersimpan dan masuk ke halaman Realisasi. Silakan buka halaman <strong>🚀 Realisasi Kegiatan</strong> untuk melanjutkan proses.</p>
-                </div>
-                <div class="space-y-3">
-                    @foreach ($rencanas as $rencana)
-                        <div class="bg-white border-l-4 border-blue-300 p-4 shadow-sm rounded-r">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <h3 class="font-bold text-gray-900">{{ $rencana->nama_kegiatan }}</h3>
-                                    <p class="text-xs text-gray-600">📅 {{ \Carbon\Carbon::parse($rencana->tanggal_pelaksanaan)->locale('id')->format('d M Y') }}</p>
-                                </div>
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800">
-                                    📋 Tersimpan
-                                </span>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
 
-                <!-- Pagination -->
-                <div class="mt-6">
-                    {{ $rencanas->links() }}
-                </div>
-            @else
-                <!-- Empty State -->
-                <div class="bg-white border-2 border-dashed border-gray-300 rounded-xl p-12 text-center shadow-sm">
-                    <a href="{{ route('rencana.create') }}"
-                        class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-lg hover:shadow-lg font-bold transition">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v3.586L7.707 9.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 10.586V7z" clip-rule="evenodd"/></svg>
-                        ➕ Buat Rencana Kegiatan
-                    </a>
-                </div>
-            @endif
-
-            <!-- Info Section -->
-            <div class="mt-8 bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm">
-                <h4 class="font-semibold text-blue-900 mb-2">ℹ️ Alur Workflow</h4>
-                <ol class="space-y-2 text-blue-800 text-xs">
-                    <li class="flex items-start gap-2"><span class="font-bold bg-blue-200 px-2 py-0.5 rounded">1</span> <span>Klik <strong>"➕ Buat Rencana"</strong> dan isi form kegiatan</span></li>
-                    <li class="flex items-start gap-2"><span class="font-bold bg-blue-200 px-2 py-0.5 rounded">2</span> <span>Setelah submit, langsung masuk ke halaman <strong>🚀 Realisasi Kegiatan</strong></span></li>
-                    <li class="flex items-start gap-2"><span class="font-bold bg-green-200 px-2 py-0.5 rounded">3</span> <span>Tandai kegiatan "✓ Terealisasi" dan upload foto (opsional)</span></li>
-                    <li class="flex items-start gap-2"><span class="font-bold bg-orange-200 px-2 py-0.5 rounded">4</span> <span>Kegiatan masuk ke halaman <strong>📊 Laporan Kegiatan</strong></span></li>
-                </ol>
-            </div>
         </div>
     </div>
 </x-app-layout>

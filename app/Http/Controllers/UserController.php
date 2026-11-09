@@ -40,7 +40,7 @@ class UserController extends Controller
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'daerah_id' => $request->input('daerah_id'),
-            'is_approved' => true,
+            'status' => 'approved',
         ]);
 
         return redirect()->route('setup')
@@ -98,25 +98,9 @@ class UserController extends Controller
             abort(403);
         }
 
-        $user->update(['is_approved' => true]);
+        $user->update(['status' => 'approved']);
 
         return redirect()->route('setup')
             ->with('success', 'User berhasil disetujui.');
-    }
-
-    /**
-     * Reject a pending user (only accessible by main admin via UI).
-     */
-    public function reject(User $user): RedirectResponse
-    {
-        // only main admin can reject
-        if (!auth()->user() || !auth()->user()->is_main_admin) {
-            abort(403);
-        }
-
-        $user->update(['is_rejected' => true, 'is_approved' => false]);
-
-        return redirect()->route('setup')
-            ->with('success', 'User berhasil ditolak.');
     }
 }

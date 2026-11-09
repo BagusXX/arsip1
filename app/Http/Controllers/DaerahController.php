@@ -14,6 +14,11 @@ class DaerahController extends Controller
      */
     public function index(): View
     {
+        // Hanya admin utama yang bisa akses manajemen daerah
+        if (!auth()->check() || !auth()->user()->is_main_admin) {
+            abort(403, 'Hanya admin utama yang bisa mengakses halaman ini.');
+        }
+
         $daerahs = Daerah::latest()->paginate(15);
         
         return view('daerah.index', compact('daerahs'));
@@ -24,6 +29,10 @@ class DaerahController extends Controller
      */
     public function create(): View
     {
+        // Hanya admin utama
+        if (!auth()->check() || !auth()->user()->is_main_admin) {
+            abort(403, 'Hanya admin utama yang bisa mengakses halaman ini.');
+        }
         return view('daerah.create');
     }
 
@@ -32,6 +41,11 @@ class DaerahController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+        // Hanya admin utama
+        if (!auth()->check() || !auth()->user()->is_main_admin) {
+            abort(403, 'Hanya admin utama yang bisa mengakses halaman ini.');
+        }
+
         $validated = $request->validate([
             'kode' => 'required|string|max:10|unique:daerahs,kode',
             'nama' => 'required|string|max:255|unique:daerahs,nama',
@@ -53,6 +67,10 @@ class DaerahController extends Controller
      */
     public function edit(Daerah $daerah): View
     {
+        // Hanya admin utama
+        if (!auth()->check() || !auth()->user()->is_main_admin) {
+            abort(403, 'Hanya admin utama yang bisa mengakses halaman ini.');
+        }
         return view('daerah.edit', compact('daerah'));
     }
 
@@ -61,6 +79,11 @@ class DaerahController extends Controller
      */
     public function update(Request $request, Daerah $daerah): RedirectResponse
     {
+        // Hanya admin utama
+        if (!auth()->check() || !auth()->user()->is_main_admin) {
+            abort(403, 'Hanya admin utama yang bisa mengakses halaman ini.');
+        }
+
         $validated = $request->validate([
             'kode' => 'required|string|max:10|unique:daerahs,kode,' . $daerah->id,
             'nama' => 'required|string|max:255|unique:daerahs,nama,' . $daerah->id,
@@ -82,6 +105,11 @@ class DaerahController extends Controller
      */
     public function destroy(Daerah $daerah): RedirectResponse
     {
+        // Hanya admin utama
+        if (!auth()->check() || !auth()->user()->is_main_admin) {
+            abort(403, 'Hanya admin utama yang bisa mengakses halaman ini.');
+        }
+
         // Check if daerah has related kota/kabupaten
         if ($daerah->kotas()->count() > 0 || $daerah->kabupatens()->count() > 0) {
             return redirect()->route('daerah.index')

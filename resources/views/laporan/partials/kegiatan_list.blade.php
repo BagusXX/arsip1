@@ -1,5 +1,5 @@
 <div class="bg-white border-2 border-gray-200 rounded-xl overflow-hidden shadow-lg print:shadow-none">
-    <div class="p-6">
+    <div class="px-6 pt-6 pb-2">
         <h3 class="font-bold text-lg text-gray-900 mb-1">📋 Daftar Kegiatan</h3>
         <p class="text-sm text-gray-600 mb-6">Total kegiatan yang tercatat untuk bulan ini</p>
     </div>
@@ -27,8 +27,14 @@
                             <div class="text-sm">{{ $kegiatan->nama_kegiatan }}</div>
                         </td>
                         <td class="border border-gray-300 px-4 py-3 text-gray-700">
-                            <div class="text-sm">
-                                {{ optional($kegiatan->tanggal_pelaksanaan)?->format('d/m/Y') ?? '-' }}
+                            <div class="text-sm">{{ optional($kegiatan->tanggal_mulai)?->format('d/m/Y') ?? '-' }}
+                                @if($kegiatan->waktu_mulai)
+                                    {{ \Carbon\Carbon::parse($kegiatan->waktu_mulai)->format('H:i') }}
+                                @endif
+                                - {{ optional($kegiatan->tanggal_selesai)?->format('d/m/Y') ?? '-' }}
+                                @if($kegiatan->waktu_selesai)
+                                    {{ \Carbon\Carbon::parse($kegiatan->waktu_selesai)->format('H:i') }}
+                                @endif
                             </div>
                         </td>
                         <td class="border border-gray-300 px-4 py-3 text-center">
@@ -59,26 +65,57 @@
     </div>
 
     <!-- Mobile/List view -->
-    <div class="sm:hidden px-6 py-4 space-y-3">
+    <div class="sm:hidden px-6 space-y-3">
         @forelse ($kegiatans as $index => $kegiatan)
-            <div class="bg-gray-50 border-2 border-gray-200 rounded-lg p-4">
+            <div class="bg-gray-50 border-2 border-gray-200 rounded-lg px-4">
                 <div class="flex items-start justify-between gap-2 mb-3">
                     <div class="flex-1">
-                        <div class="text-xs text-gray-500 mb-1">📍 No. {{ $kegiatans->firstItem() + $index }}</div>
+                        {{-- ++++++++++++++++++++++++ --}}
                         <div class="font-semibold text-gray-900">{{ $kegiatan->nama_kegiatan }}</div>
                         <div class="text-xs text-gray-600 mt-1">
                             <span class="inline-block bg-primary-100 text-primary-800 px-2 py-0.5 rounded">{{ ucfirst($kegiatan->tema) }}</span>
                         </div>
+                        <div class="pt-3 mb-3">
+                            <div class="text-xs text-gray-600 font-semibold">
+                                📅 {{ optional($kegiatan->tanggal_mulai)?->format('d/m/Y') ?? '-' }}
+                                {{-- @if($kegiatan->waktu_mulai)
+                                    {{ \Carbon\Carbon::parse($kegiatan->waktu_mulai)->format('H:i') }}
+                                @endif --}}
+                                - {{ optional($kegiatan->tanggal_selesai)?->format('d/m/Y') ?? '-' }}
+                                {{-- @if($kegiatan->waktu_selesai)
+                                    {{ \Carbon\Carbon::parse($kegiatan->waktu_selesai)->format('H:i') }}
+                                @endif --}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <button type="button" onclick="openKegiatanDetailModal({{ $kegiatan->id }})"
+                            class="w-full px-3 py-2 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-lg hover:shadow-lg font-semibold transition text-sm">
+                            📋 Detail
+                        </button>
+
+                        <form method="POST" action="{{ route('monitoring.kegiatan.destroy', $kegiatan) }}" onsubmit="return confirm('Hapus laporan kegiatan ini?');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="w-full px-3 py-2 bg-red-600 text-white rounded-lg hover:shadow-lg font-semibold transition text-sm">🗑️ Hapus</button>
+                        </form>
                     </div>
                 </div>
 
-                <div class="border-t border-gray-300 pt-3 mb-3">
+                {{-- <div class="pt-3 mb-3">
                     <div class="text-xs text-gray-600 font-semibold">
-                        📅 {{ optional($kegiatan->tanggal_pelaksanaan)?->format('d/m/Y') ?? '-' }}
-                    </div>
-                </div>
+                        📅 {{ optional($kegiatan->tanggal_mulai)?->format('d/m/Y') ?? '-' }} --}}
+                        {{-- @if($kegiatan->waktu_mulai)
+                            {{ \Carbon\Carbon::parse($kegiatan->waktu_mulai)->format('H:i') }}
+                        @endif --}}
+                        {{-- - {{ optional($kegiatan->tanggal_selesai)?->format('d/m/Y') ?? '-' }} --}}
+                        {{-- @if($kegiatan->waktu_selesai)
+                            {{ \Carbon\Carbon::parse($kegiatan->waktu_selesai)->format('H:i') }}
+                        @endif --}}
+                    {{-- </div>
+                </div> --}}
 
-                <div class="space-y-2">
+                {{-- <div class="space-y-2">
                     <button type="button" onclick="openKegiatanDetailModal({{ $kegiatan->id }})"
                         class="w-full px-3 py-2 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-lg hover:shadow-lg font-semibold transition text-sm">
                         📋 Detail
@@ -89,7 +126,7 @@
                         @method('DELETE')
                         <button type="submit" class="w-full px-3 py-2 bg-red-600 text-white rounded-lg hover:shadow-lg font-semibold transition text-sm">🗑️ Hapus</button>
                     </form>
-                </div>
+                </div> --}}
             </div>
         @empty
             <div class="bg-gray-50 border-2 border-gray-200 rounded-lg p-6 text-center">

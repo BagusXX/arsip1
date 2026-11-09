@@ -23,6 +23,8 @@ class MonitoringRapatController extends Controller
         if (!is_string($tanggal) || $tanggal === '') {
             $tanggal = Carbon::now()->format('Y-m-d');
         }
+        
+        // Tetap tampilkan form untuk semua user
         return view('monitor', compact('bulan', 'tanggal'));
     }
 

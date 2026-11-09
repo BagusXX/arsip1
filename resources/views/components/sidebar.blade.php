@@ -69,6 +69,7 @@
                 <span x-show="collapsed && isMobile" class="absolute left-full ml-2 px-2 py-1 bg-gray-900 text-white text-xs rounded-md whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity z-50 hidden md:inline-block">Home</span>
             </x-sidebar-link>
 
+            @if(Auth::user()?->is_main_admin)
             <x-sidebar-link :href="route('setup')" :active="request()->routeIs('setup')" class="group relative">
                 <span class="flex-shrink-0 w-6 h-6 flex items-center justify-center">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 transition-transform group-hover:scale-110">
@@ -78,6 +79,7 @@
                 <span x-show="!collapsed" class="hidden lg:inline font-medium">User Management</span>
                 <span x-show="collapsed && isMobile" class="absolute left-full ml-2 px-2 py-1 bg-gray-900 text-white text-xs rounded-md whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity z-50 hidden md:inline-block">User Management</span>
             </x-sidebar-link>
+            @endif
 
             <x-sidebar-link :href="route('monitor')" :active="request()->routeIs('monitor')" class="group relative">
                 <span class="flex-shrink-0 w-6 h-6 flex items-center justify-center">
@@ -120,7 +122,8 @@
                 </x-sidebar-link>
             </div>
 
-            <!-- Daerah Section -->
+            <!-- Daerah Section (Admin Only) -->
+            @if(Auth::user()?->is_main_admin)
             <div class="pt-6 mt-6 border-t border-gray-200">
                 <div class="px-4 mb-3">
                     <h3 x-show="!collapsed" class="text-xs font-semibold text-gray-500 uppercase tracking-widest">
@@ -138,6 +141,7 @@
                     <span x-show="collapsed && isMobile" class="absolute left-full ml-2 px-2 py-1 bg-gray-900 text-white text-xs rounded-md whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity z-50 hidden md:inline-block">Manajemen Daerah</span>
                 </x-sidebar-link>
             </div>
+            @endif
 
             <!-- Laporan Section -->
             <div class="pt-6 mt-6 border-t border-gray-200">

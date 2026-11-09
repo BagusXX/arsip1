@@ -65,7 +65,7 @@
                     }
                 @endphp
 
-                <div class="mt-4 pt-4 border-t border-gray-200">
+                <div class="mt-2 pt-1">
                     <div class="text-sm text-gray-600">
                         📆 Periode: <span class="font-bold text-gray-900">{{ $bulanLabel }}</span>
                     </div>
@@ -110,11 +110,37 @@
     <script>
         // Data kegiatans untuk detail modal
         let kegiatansData = {!! json_encode($kegiatans->map(function($kegiatan) {
-            $tanggalPelaksanaan = $kegiatan->tanggal_pelaksanaan;
-            if (is_string($tanggalPelaksanaan) && $tanggalPelaksanaan) {
-                $tanggalPelaksanaan = \Carbon\Carbon::createFromFormat('Y-m-d', $tanggalPelaksanaan)?->format('d/m/Y') ?? $tanggalPelaksanaan;
-            } elseif ($tanggalPelaksanaan) {
-                $tanggalPelaksanaan = $tanggalPelaksanaan->format('d/m/Y');
+            // Format tanggal pelaksanaan dari tanggal_mulai, waktu_mulai, tanggal_selesai, waktu_selesai
+            $tanggalMulai = $kegiatan->tanggal_mulai;
+            $tanggalSelesai = $kegiatan->tanggal_selesai;
+            $waktuMulai = $kegiatan->waktu_mulai;
+            $waktuSelesai = $kegiatan->waktu_selesai;
+            
+            if ($tanggalMulai && $tanggalSelesai) {
+                $mulai = is_string($tanggalMulai) ? \Carbon\Carbon::createFromFormat('Y-m-d', $tanggalMulai) : $tanggalMulai;
+                $selesai = is_string($tanggalSelesai) ? \Carbon\Carbon::createFromFormat('Y-m-d', $tanggalSelesai) : $tanggalSelesai;
+                
+                $tanggalPelaksanaan = $mulai->format('d/m/Y');
+                if ($waktuMulai) {
+                    if (is_string($waktuMulai)) {
+                        $format = strlen($waktuMulai) === 5 ? 'H:i' : 'H:i:s';
+                        $waktu = \Carbon\Carbon::createFromFormat($format, $waktuMulai);
+                    } else {
+                        $waktu = $waktuMulai;
+                    }
+                    $tanggalPelaksanaan .= ' ' . $waktu->format('H:i');
+                }
+                
+                $tanggalPelaksanaan .= ' - ' . $selesai->format('d/m/Y');
+                if ($waktuSelesai) {
+                    if (is_string($waktuSelesai)) {
+                        $format = strlen($waktuSelesai) === 5 ? 'H:i' : 'H:i:s';
+                        $waktu = \Carbon\Carbon::createFromFormat($format, $waktuSelesai);
+                    } else {
+                        $waktu = $waktuSelesai;
+                    }
+                    $tanggalPelaksanaan .= ' ' . $waktu->format('H:i');
+                }
             } else {
                 $tanggalPelaksanaan = '-';
             }
@@ -179,7 +205,7 @@
                     </div>
 
                     <!-- Detail Kegiatan Grid -->
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid grid-cols-1 gap-3">
                         <div>
                             <p class="text-sm text-gray-500 font-medium">🎯 Nama Kegiatan</p>
                             <p class="text-base font-bold text-gray-900">${kegiatan.nama_kegiatan}</p>
@@ -196,6 +222,10 @@
                             <p class="text-sm text-gray-500 font-medium">👥 Pelaksana</p>
                             <p class="text-base font-bold text-gray-900">${kegiatan.pelaksana}</p>
                         </div>
+                    </div>
+
+                    <!-- Peserta & Anggaran Grid -->
+                    <div class="grid grid-cols-2 gap-3">
                         <div>
                             <p class="text-sm text-gray-500 font-medium">👫 Jumlah Peserta</p>
                             <p class="text-base font-bold text-gray-900">${new Intl.NumberFormat('id-ID').format(kegiatan.jumlah_peserta)} orang</p>

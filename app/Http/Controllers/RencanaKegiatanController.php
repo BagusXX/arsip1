@@ -20,9 +20,9 @@ class RencanaKegiatanController extends Controller
             abort(403, 'Anda tidak memiliki akses ke rencana ini.');
         }
 
-        // Hanya bisa edit jika masih status planning
-        if ($rencana->status !== 'planning') {
-            abort(403, 'Rencana yang sudah ditandai tidak bisa diubah.');
+        // Tidak bisa edit jika sudah ditandai terealisasi
+        if ($rencana->is_realized) {
+            abort(403, 'Rencana yang sudah ditandai terealisasi tidak bisa diubah.');
         }
 
         return view('rencana.edit', compact('rencana'));
@@ -38,16 +38,19 @@ class RencanaKegiatanController extends Controller
             return redirect()->back()->with('error', 'Anda tidak memiliki akses ke rencana ini.');
         }
 
-        // Hanya bisa update jika masih status planning
-        if ($rencana->status !== 'planning') {
-            return redirect()->back()->with('error', 'Rencana yang sudah ditandai tidak bisa diubah.');
+        // Tidak bisa update jika sudah ditandai terealisasi
+        if ($rencana->is_realized) {
+            return redirect()->back()->with('error', 'Rencana yang sudah ditandai terealisasi tidak bisa diubah.');
         }
 
         $validated = $request->validate([
             'tema' => 'required|string',
             'bidang' => 'required|string',
             'nama_kegiatan' => 'required|string',
-            'tanggal_pelaksanaan' => 'required|date',
+            'tanggal_mulai' => 'required|date',
+            'tanggal_selesai' => 'required|date|after_or_equal:tanggal_mulai',
+            'waktu_mulai' => 'required|date_format:H:i',
+            'waktu_selesai' => 'required|date_format:H:i',
             'pelaksana' => 'required|string',
             'jumlah_peserta' => 'required|integer|min:0',
             'anggaran' => 'required|integer|min:0',
@@ -56,7 +59,7 @@ class RencanaKegiatanController extends Controller
         ]);
 
         try {
-            $dt = Carbon::createFromFormat('Y-m-d', $validated['tanggal_pelaksanaan']);
+            $dt = Carbon::createFromFormat('Y-m-d', $validated['tanggal_mulai']);
             $bulan = $dt->format('Y-m');
         } catch (\Throwable $e) {
             $bulan = $rencana->bulan;
@@ -66,7 +69,10 @@ class RencanaKegiatanController extends Controller
             'bulan' => $bulan,
             'tema' => $validated['tema'],
             'bidang' => $validated['bidang'],
-            'tanggal_pelaksanaan' => $validated['tanggal_pelaksanaan'],
+            'tanggal_mulai' => $validated['tanggal_mulai'],
+            'tanggal_selesai' => $validated['tanggal_selesai'],
+            'waktu_mulai' => $validated['waktu_mulai'],
+            'waktu_selesai' => $validated['waktu_selesai'],
             'nama_kegiatan' => $validated['nama_kegiatan'],
             'pelaksana' => $validated['pelaksana'],
             'jumlah_peserta' => $validated['jumlah_peserta'],
@@ -84,20 +90,7 @@ class RencanaKegiatanController extends Controller
      */
     public function index(Request $request): View
     {
-        $bulan = $request->query('bulan');
-        if (!is_string($bulan) || !preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $bulan)) {
-            $bulan = Carbon::now()->format('Y-m');
-        }
-
-        $rencanas = Kegiatan::query()
-            ->where('bulan', $bulan)
-            ->where('status', 'realisasi')  // Tampilkan hanya yang sudah masuk realisasi
-            ->where('user_id', $request->user()->id)
-            ->latest()
-            ->paginate(10)
-            ->withQueryString();
-
-        // compute readable bulan label
+        $bulan = Carbon::now()->format('Y-m');
         try {
             $bulanLabel = Carbon::createFromFormat('Y-m', $bulan)
                 ->locale('id')
@@ -106,7 +99,7 @@ class RencanaKegiatanController extends Controller
             $bulanLabel = $bulan;
         }
 
-        return view('rencana.index', compact('bulan', 'bulanLabel', 'rencanas'));
+        return view('rencana.create', compact('bulan', 'bulanLabel'));
     }
 
     /**
@@ -126,16 +119,16 @@ class RencanaKegiatanController extends Controller
         return view('rencana.create', compact('bulan', 'bulanLabel'));
     }
 
-    /**
-     * Simpan rencana kegiatan baru
-     */
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'tema' => 'required|string',
             'bidang' => 'required|string',
             'nama_kegiatan' => 'required|string',
-            'tanggal_pelaksanaan' => 'required|date',
+            'tanggal_mulai' => 'required|date',
+            'tanggal_selesai' => 'required|date|after_or_equal:tanggal_mulai',
+            'waktu_mulai' => 'required|date_format:H:i',
+            'waktu_selesai' => 'required|date_format:H:i',
             'pelaksana' => 'required|string',
             'jumlah_peserta' => 'required|integer|min:0',
             'anggaran' => 'required|integer|min:0',
@@ -144,7 +137,7 @@ class RencanaKegiatanController extends Controller
         ]);
 
         try {
-            $dt = Carbon::createFromFormat('Y-m-d', $validated['tanggal_pelaksanaan']);
+            $dt = Carbon::createFromFormat('Y-m-d', $validated['tanggal_mulai']);
             $bulan = $dt->format('Y-m');
         } catch (\Throwable $e) {
             $bulan = Carbon::now()->format('Y-m');
@@ -157,7 +150,10 @@ class RencanaKegiatanController extends Controller
             'rencana_kegiatan' => $validated['rencana_kegiatan'] ?? null,
             'tema' => $validated['tema'],
             'bidang' => $validated['bidang'],
-            'tanggal_pelaksanaan' => $validated['tanggal_pelaksanaan'],
+            'tanggal_mulai' => $validated['tanggal_mulai'],
+            'tanggal_selesai' => $validated['tanggal_selesai'],
+            'waktu_mulai' => $validated['waktu_mulai'],
+            'waktu_selesai' => $validated['waktu_selesai'],
             'nama_kegiatan' => $validated['nama_kegiatan'],
             'pelaksana' => $validated['pelaksana'],
             'jumlah_peserta' => $validated['jumlah_peserta'],

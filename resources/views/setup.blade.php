@@ -47,16 +47,14 @@
                             </thead>
                             <tbody class="bg-white divide-y divide-gray-200">
                                 @forelse($users ?? [] as $user)
-                                    <tr class="hover:bg-yellow-50 transition {{ $user->is_rejected ? 'bg-red-50 border-l-4 border-red-400' : (!$user->is_approved && !$user->is_main_admin ? 'bg-blue-50 border-l-4 border-blue-400' : '') }}">
+                                    <tr class="hover:bg-yellow-50 transition {{ $user->status === 'pending' && !$user->is_main_admin ? 'bg-blue-50 border-l-4 border-blue-400' : '' }}">
                                         <td class="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900">{{ $user->name }}</td>
                                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700"><code class="bg-gray-100 px-2 py-1 rounded text-xs">{{ $user->email }}</code></td>
                                         <td class="px-6 py-4 whitespace-nowrap text-sm"><span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full font-medium text-xs">{{ $user->daerah_label }}</span></td>
                                         <td class="px-6 py-4 whitespace-nowrap text-sm">
                                             @if($user->is_main_admin)
                                                 <span class="inline-block px-3 py-1 bg-gray-100 text-gray-800 rounded-full font-semibold text-xs">👑 Admin Utama</span>
-                                            @elseif($user->is_rejected)
-                                                <span class="inline-block px-3 py-1 bg-red-100 text-red-700 rounded-full font-semibold text-xs">❌ Ditolak</span>
-                                            @elseif(!$user->is_approved)
+                                            @elseif($user->status === 'pending')
                                                 <span class="inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full font-semibold text-xs">⏳ Menunggu</span>
                                             @else
                                                 <span class="inline-block px-3 py-1 bg-green-100 text-green-700 rounded-full font-semibold text-xs">✅ Disetujui</span>
@@ -64,32 +62,15 @@
                                         </td>
                                         <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                                             @if(!$user->is_main_admin)
-                                                @if($user->is_rejected)
-                                                    <form action="{{ route('users.destroy', $user) }}" method="POST" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus user ini?');">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit" class="inline-flex items-center gap-1 px-3 py-2 bg-red-50 text-red-600 rounded-lg hover:bg-red-100 hover:text-red-700 transition font-semibold text-xs">
-                                                            <span>🗑️</span> Hapus
-                                                        </button>
-                                                    </form>
-                                                @elseif(!$user->is_approved)
+                                                @if($user->status === 'pending')
                                                     @if(auth()->user()->is_main_admin)
-                                                        <div class="flex items-center gap-2">
-                                                            <form action="{{ route('users.approve', $user) }}" method="POST" class="inline">
-                                                                @csrf
-                                                                @method('PATCH')
-                                                                <button type="submit" class="inline-flex items-center gap-1 px-3 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition font-semibold text-xs">
-                                                                    <span>✅</span> Setujui
-                                                                </button>
-                                                            </form>
-                                                            <form action="{{ route('users.reject', $user) }}" method="POST" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menolak user ini?');">
-                                                                @csrf
-                                                                @method('PATCH')
-                                                                <button type="submit" class="inline-flex items-center gap-1 px-3 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition font-semibold text-xs">
-                                                                    <span>❌</span> Tolak
-                                                                </button>
-                                                            </form>
-                                                        </div>
+                                                        <form action="{{ route('users.approve', $user) }}" method="POST" class="inline">
+                                                            @csrf
+                                                            @method('PATCH')
+                                                            <button type="submit" class="inline-flex items-center gap-1 px-3 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition font-semibold text-xs">
+                                                                <span>✅</span> Setujui
+                                                            </button>
+                                                        </form>
                                                     @else
                                                         <span class="text-gray-400 text-xs">Menunggu persetujuan admin</span>
                                                     @endif
@@ -127,7 +108,7 @@
                     <!-- Mobile Card View -->
                     <div class="sm:hidden space-y-3">
                         @forelse($users ?? [] as $user)
-                            <div class="bg-white border-2 border-gray-200 rounded-lg p-4 {{ $user->is_rejected ? 'border-red-300 bg-red-50' : (!$user->is_approved && !$user->is_main_admin ? 'border-blue-300 bg-blue-50' : '') }}">
+                            <div class="bg-white border-2 border-gray-200 rounded-lg p-4 {{ $user->status === 'pending' && !$user->is_main_admin ? 'border-blue-300 bg-blue-50' : '' }}">
                                 <!-- User Header -->
                                 <div class="flex items-start justify-between mb-3">
                                     <div class="flex-1">
@@ -137,9 +118,7 @@
                                     <div class="text-right ml-2">
                                         @if($user->is_main_admin)
                                             <span class="inline-block px-2 py-1 bg-gray-100 text-gray-800 rounded text-xs font-semibold">👑 Admin</span>
-                                        @elseif($user->is_rejected)
-                                            <span class="inline-block px-2 py-1 bg-red-100 text-red-700 rounded text-xs font-semibold">❌ Ditolak</span>
-                                        @elseif(!$user->is_approved)
+                                        @elseif($user->status === 'pending')
                                             <span class="inline-block px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-semibold">⏳ Menunggu</span>
                                         @else
                                             <span class="inline-block px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-semibold">✅ Disetujui</span>
@@ -155,32 +134,15 @@
                                 <!-- Actions -->
                                 <div class="border-t border-gray-300 pt-3">
                                     @if(!$user->is_main_admin)
-                                        @if($user->is_rejected)
-                                            <form action="{{ route('users.destroy', $user) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus user ini?');">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="w-full px-3 py-2 bg-red-50 text-red-600 rounded hover:bg-red-100 transition font-semibold text-xs">
-                                                    🗑️ Hapus
-                                                </button>
-                                            </form>
-                                        @elseif(!$user->is_approved)
+                                        @if($user->status === 'pending')
                                             @if(auth()->user()->is_main_admin)
-                                                <div class="flex gap-2">
-                                                    <form action="{{ route('users.approve', $user) }}" method="POST" class="flex-1">
-                                                        @csrf
-                                                        @method('PATCH')
-                                                        <button type="submit" class="w-full px-3 py-2 bg-green-500 text-white rounded hover:bg-green-600 transition font-semibold text-xs">
-                                                            ✅ Setujui
-                                                        </button>
-                                                    </form>
-                                                    <form action="{{ route('users.reject', $user) }}" method="POST" class="flex-1" onsubmit="return confirm('Apakah Anda yakin ingin menolak user ini?');">
-                                                        @csrf
-                                                        @method('PATCH')
-                                                        <button type="submit" class="w-full px-3 py-2 bg-red-500 text-white rounded hover:bg-red-600 transition font-semibold text-xs">
-                                                            ❌ Tolak
-                                                        </button>
-                                                    </form>
-                                                </div>
+                                                <form action="{{ route('users.approve', $user) }}" method="POST" class="w-full">
+                                                    @csrf
+                                                    @method('PATCH')
+                                                    <button type="submit" class="w-full px-3 py-2 bg-green-500 text-white rounded hover:bg-green-600 transition font-semibold text-xs">
+                                                        ✅ Setujui
+                                                    </button>
+                                                </form>
                                             @else
                                                 <p class="text-xs text-gray-500 text-center py-2">Menunggu persetujuan admin</p>
                                             @endif

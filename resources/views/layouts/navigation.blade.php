@@ -1,6 +1,6 @@
 <nav class="bg-white border-b border-gray-200 shadow-sm">
     <div class="px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center h-12 sm:h-16">
+        <div class="flex justify-between items-center sm:h-16">
             <div class="flex-1"></div>
             
             <!-- Settings Dropdown -->

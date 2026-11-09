@@ -54,9 +54,8 @@ if (!User::where('email', 'nama@example.com')->exists()) {
         'email' => 'nama@example.com',
         'password' => bcrypt('password123'),
         'daerah_id' => null,
-        'is_approved' => true,
+        'status' => 'approved',  // Status: 'pending' atau 'approved'
         'is_main_admin' => false,
-        'is_rejected' => false,
     ]);
     $this->command->info('✅ User Baru berhasil dibuat!');
 }

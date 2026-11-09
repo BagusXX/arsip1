@@ -45,7 +45,7 @@ class RegisteredUserController extends Controller
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'daerah_id' => $request->daerah_id,
-            'is_approved' => false,
+            'status' => 'pending',
             'is_main_admin' => false,
         ]);
 

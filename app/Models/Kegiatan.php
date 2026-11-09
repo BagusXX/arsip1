@@ -22,6 +22,10 @@ class Kegiatan extends Model
         'tema',
         'bidang',
         'tanggal_pelaksanaan',
+        'tanggal_mulai',
+        'tanggal_selesai',
+        'waktu_mulai',
+        'waktu_selesai',
         'nama_kegiatan',
         'pelaksana',
         'jumlah_peserta',
@@ -32,6 +36,8 @@ class Kegiatan extends Model
 
     protected $casts = [
         'tanggal_pelaksanaan' => 'date',
+        'tanggal_mulai' => 'date',
+        'tanggal_selesai' => 'date',
         'realized_at' => 'datetime',
     ];
 

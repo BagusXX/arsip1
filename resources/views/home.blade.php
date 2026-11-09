@@ -59,26 +59,7 @@
                 </div>
             </div>
 
-            <!-- Charts Section -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-                <div class="bg-white overflow-hidden shadow-lg sm:rounded-xl border-2 border-gray-200">
-                    <div class="p-6 bg-gradient-to-r from-primary-50 to-primary-50 border-b-2 border-primary-200">
-                        <h3 class="text-lg font-bold text-gray-800">📈 Line Chart</h3>
-                    </div>
-                    <div class="p-6">
-                        <canvas id="lineChart" style="max-height: 300px;"></canvas>
-                    </div>
-                </div>
 
-                <div class="bg-white overflow-hidden shadow-lg sm:rounded-xl border-2 border-gray-200">
-                    <div class="p-6 bg-gradient-to-r from-purple-50 to-pink-50 border-b-2 border-purple-200">
-                        <h3 class="text-lg font-bold text-gray-800">🥧 Pie Chart</h3>
-                    </div>
-                    <div class="p-6">
-                        <canvas id="pieChart" style="max-height: 300px;"></canvas>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 
@@ -100,52 +81,7 @@
                 }
             }
 
-            // Line Chart
-            const lineCtx = document.getElementById('lineChart');
-            if (lineCtx) {
-                new Chart(lineCtx, {
-                    type: 'line',
-                    data: {
-                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
-                        datasets: [{
-                            label: 'Data Bulanan',
-                            data: [65, 59, 80, 81, 56, 55, 40, 45, 50, 60, 70, 75],
-                            borderColor: 'rgb(59, 130, 246)',
-                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
-                            tension: 0.4,
-                            fill: true
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false
-                    }
-                });
-            }
 
-            // Pie Chart
-            const pieCtx = document.getElementById('pieChart');
-            if (pieCtx) {
-                new Chart(pieCtx, {
-                    type: 'pie',
-                    data: {
-                        labels: ['Kecamatan', 'Kelurahan', 'Users', 'Lainnya'],
-                        datasets: [{
-                            data: [35, 45, 15, 5],
-                            backgroundColor: [
-                                'rgb(59, 130, 246)',
-                                'rgb(16, 185, 129)',
-                                'rgb(251, 146, 60)',
-                                'rgb(139, 92, 246)'
-                            ]
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false
-                    }
-                });
-            }
         });
     </script>
 </x-app-layout>

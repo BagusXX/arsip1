@@ -93,7 +93,7 @@
                     <div class="border-2 border-yellow-200 rounded-lg p-5 bg-gradient-to-br from-yellow-50 to-yellow-50 hover:shadow-sm transition">
                         <label class="font-bold text-gray-800 flex items-center gap-2">
                             <span class="bg-yellow-600 text-white w-6 h-6 rounded-full text-center leading-6 text-sm">1</span>
-                            🏢 Apakah ada rapat DPTD?
+                            🏢 Apakah ada rapat DPTW/DPTD?
                         </label>
                         <div class="mt-3 flex gap-6">
                             <label class="flex items-center gap-2 cursor-pointer">
@@ -108,44 +108,18 @@
                             </label>
                         </div>
                         <div id="dptd" class="mt-4 hidden">
-                            <label class="text-sm font-semibold text-gray-700 block mb-2">💬 Jelaskan detail rapat DPTD:</label>
+                            <label class="text-sm font-semibold text-gray-700 block mb-2">💬 Jelaskan detail rapat DPTW/DPTD:</label>
                             <textarea name="uraian_dptd"
                                 class="w-full px-4 py-2.5 rounded-lg border-2 border-gray-300 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-200 transition"
                                 rows="3"
-                                placeholder="Uraian rapat DPTD...">{{ old('uraian_dptd') }}</textarea>
-                        </div>
-                    </div>
-
-                    <div class="border-2 border-yellow-200 rounded-lg p-5 bg-gradient-to-br from-yellow-50 to-pink-50 hover:shadow-sm transition mt-4">
-                        <label class="font-bold text-gray-800 flex items-center gap-2">
-                            <span class="bg-yellow-600 text-white w-6 h-6 rounded-full text-center leading-6 text-sm">2</span>
-                            👥 Apakah ada rapat PH DPD (KSB & KABID)?
-                        </label>
-                        <div class="mt-3 flex gap-6">
-                            <label class="flex items-center gap-2 cursor-pointer">
-                                <input type="radio" name="rapat_phdpd" value="iya" {{ old('rapat_phdpd') === 'iya' ? 'checked' : '' }}
-                                    onclick="toggleField('phdpd', true)" class="w-4 h-4">
-                                <span class="text-gray-700 font-medium">✅ Iya</span>
-                            </label>
-                            <label class="flex items-center gap-2 cursor-pointer">
-                                <input type="radio" name="rapat_phdpd" value="tidak" {{ old('rapat_phdpd') === 'tidak' ? 'checked' : '' }}
-                                    onclick="toggleField('phdpd', false)" class="w-4 h-4">
-                                <span class="text-gray-700 font-medium">❌ Tidak</span>
-                            </label>
-                        </div>
-                        <div id="phdpd" class="mt-4 hidden">
-                            <label class="text-sm font-semibold text-gray-700 block mb-2">💬 Jelaskan detail rapat PH DPD:</label>
-                            <textarea name="uraian_phdpd"
-                                class="w-full px-4 py-2.5 rounded-lg border-2 border-gray-300 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-200 transition"
-                                rows="3"
-                                placeholder="Uraian rapat PH DPD...">{{ old('uraian_phdpd') }}</textarea>
+                                placeholder="Uraian rapat DPTW/DPTD...">{{ old('uraian_dptd') }}</textarea>
                         </div>
                     </div>
 
                     <div class="border-2 border-green-200 rounded-lg p-5 bg-gradient-to-br from-green-50 to-emerald-50 hover:shadow-sm transition mt-4">
                         <label class="font-bold text-gray-800 flex items-center gap-2">
-                            <span class="bg-green-600 text-white w-6 h-6 rounded-full text-center leading-6 text-sm">3</span>
-                            👔 Apakah ada rapat pimpinan (KSB DPD & KSB DPC)?
+                            <span class="bg-green-600 text-white w-6 h-6 rounded-full text-center leading-6 text-sm">2</span>
+                            👔 Apakah ada rapat pimpinan Inti (PI) (KSB dan BKAP)?
                         </label>
                         <div class="mt-3 flex gap-6">
                             <label class="flex items-center gap-2 cursor-pointer">
@@ -160,18 +134,44 @@
                             </label>
                         </div>
                         <div id="pimpinan" class="mt-4 hidden">
-                            <label class="text-sm font-semibold text-gray-700 block mb-2">💬 Jelaskan detail rapat pimpinan:</label>
+                            <label class="text-sm font-semibold text-gray-700 block mb-2">💬 Jelaskan detail rapat pimpinan Inti (PI):</label>
                             <textarea name="uraian_pimpinan"
                                 class="w-full px-4 py-2.5 rounded-lg border-2 border-gray-300 focus:border-green-500 focus:ring-2 focus:ring-green-200 transition"
                                 rows="3"
-                                placeholder="Uraian rapat pimpinan...">{{ old('uraian_pimpinan') }}</textarea>
+                                placeholder="Uraian rapat pimpinan Inti (PI)...">{{ old('uraian_pimpinan') }}</textarea>
+                        </div>
+                    </div>
+
+                    <div class="border-2 border-yellow-200 rounded-lg p-5 bg-gradient-to-br from-yellow-50 to-pink-50 hover:shadow-sm transition mt-4">
+                        <label class="font-bold text-gray-800 flex items-center gap-2">
+                            <span class="bg-yellow-600 text-white w-6 h-6 rounded-full text-center leading-6 text-sm">3</span>
+                            👥 Apakah ada rapat PH DPW/DPD (KSB & KABID)?
+                        </label>
+                        <div class="mt-3 flex gap-6">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="rapat_phdpd" value="iya" {{ old('rapat_phdpd') === 'iya' ? 'checked' : '' }}
+                                    onclick="toggleField('phdpd', true)" class="w-4 h-4">
+                                <span class="text-gray-700 font-medium">✅ Iya</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="rapat_phdpd" value="tidak" {{ old('rapat_phdpd') === 'tidak' ? 'checked' : '' }}
+                                    onclick="toggleField('phdpd', false)" class="w-4 h-4">
+                                <span class="text-gray-700 font-medium">❌ Tidak</span>
+                            </label>
+                        </div>
+                        <div id="phdpd" class="mt-4 hidden">
+                            <label class="text-sm font-semibold text-gray-700 block mb-2">💬 Jelaskan detail rapat PH DPW/DPD:</label>
+                            <textarea name="uraian_phdpd"
+                                class="w-full px-4 py-2.5 rounded-lg border-2 border-gray-300 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-200 transition"
+                                rows="3"
+                                placeholder="Uraian rapat PH DPW/DPD...">{{ old('uraian_phdpd') }}</textarea>
                         </div>
                     </div>
 
                     <div class="border-2 border-orange-200 rounded-lg p-5 bg-gradient-to-br from-orange-50 to-amber-50 hover:shadow-sm transition mt-4">
                         <label class="font-bold text-gray-800 flex items-center gap-2">
                             <span class="bg-orange-600 text-white w-6 h-6 rounded-full text-center leading-6 text-sm">4</span>
-                            🏛️ Apakah ada rapat bidang (KSB dengan bidang tertentu / internal bidang)?
+                            🏛️ Apakah ada rapat internal bidang atau lintas bidang (cluster)?
                         </label>
                         <div class="mt-3 flex gap-6">
                             <label class="flex items-center gap-2 cursor-pointer">
@@ -186,11 +186,11 @@
                             </label>
                         </div>
                         <div id="bidang" class="mt-4 hidden">
-                            <label class="text-sm font-semibold text-gray-700 block mb-2">💬 Jelaskan detail rapat bidang:</label>
+                            <label class="text-sm font-semibold text-gray-700 block mb-2">💬 Jelaskan detail rapat internal bidang atau lintas bidang (cluster):</label>
                             <textarea name="uraian_bidang"
                                 class="w-full px-4 py-2.5 rounded-lg border-2 border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition"
                                 rows="3"
-                                placeholder="Uraian rapat bidang...">{{ old('uraian_bidang') }}</textarea>
+                                placeholder="Uraian rapat internal bidang atau lintas bidang (cluster)...">{{ old('uraian_bidang') }}</textarea>
                         </div>
                     </div>
 
@@ -198,7 +198,7 @@
                     <div class="border-2 border-amber-200 rounded-lg p-5 bg-gradient-to-br from-amber-50 to-amber-50 hover:shadow-sm transition mt-4">
                         <label class="font-bold text-gray-800 flex items-center gap-2">
                             <span class="bg-teal-600 text-white w-6 h-6 rounded-full text-center leading-6 text-sm">5</span>
-                            🏛️ Apakah ada rapat bersama KDD?
+                            🏛️ Apakah ada rapat Dapil/BPD/BPC?
                         </label>
                         <div class="mt-3 flex gap-6">
                             <label class="flex items-center gap-2 cursor-pointer">
@@ -216,11 +216,11 @@
                         </div>
                         <div id="kdd" class="mt-4 hidden">
                             <label class="text-sm font-semibold text-gray-700 block mb-2">
-                                💬 Jelaskan detail rapat bersama KDD:
+                                💬 Jelaskan detail rapat Dapil/BPD/BPC:
                             </label>
                             <textarea name="uraian_kdd" rows="3"
                                 class="w-full px-4 py-2.5 rounded-lg border-2 border-gray-300"
-                                placeholder="Uraian rapat bersama KDD...">{{ old('uraian_kdd') }}</textarea>
+                                placeholder="Uraian rapat Dapil/BPD/BPC...">{{ old('uraian_kdd') }}</textarea>
                         </div>
                     </div>
 
@@ -229,7 +229,7 @@
                     <div class="border-2 border-purple-200 rounded-lg p-5 bg-purple-50 mt-4">
                         <label class="flex items-center gap-3 font-semibold text-gray-800 cursor-pointer">
                             <span class="bg-purple-600 text-white w-6 h-6 rounded-full text-center leading-6 text-sm">6</span>
-                            🏛️ Apakah ada rapat dengan anggota Dewan atau fraksi PKS?
+                            🏛️ Apakah ada rapat dengan fraksi PKS?
                         </label>
                         <div class="mt-3 flex gap-6">
                             <label class="flex items-center gap-2 cursor-pointer">
@@ -247,11 +247,11 @@
                         </div>
                         <div id="pks" class="mt-4 hidden">
                             <label class="text-sm font-semibold text-gray-700 block mb-2">
-                                💬 Jelaskan detail rapat dengan anggota Dewan atau fraksi PKS:
+                                💬 Jelaskan detail rapat dengan fraksi PKS:
                             </label>
                             <textarea name="uraian_pks" rows="3"
                                 class="w-full px-4 py-2.5 rounded-lg border-2 border-gray-300"
-                                placeholder="Uraian rapat dengan anggota Dewan atau fraksi PKS...">{{ old('uraian_pks') }}</textarea>
+                                placeholder="Uraian rapat dengan fraksi PKS...">{{ old('uraian_pks') }}</textarea>
                         </div>
                     </div>
 

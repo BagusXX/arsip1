@@ -154,12 +154,12 @@
                         </div>
                         
                         <div class="space-y-4">
-                            ${renderQuestion(1, 'Apakah ada rapat DPTD?', rapat.rapat_dptd, rapat.uraian_dptd)}
-                            ${renderQuestion(2, 'Apakah ada rapat PH DPD (KSB & KABID)?', rapat.rapat_phdpd, rapat.uraian_phdpd)}
-                            ${renderQuestion(3, 'Apakah ada rapat pimpinan (KSB DPD & KSB DPC)?', rapat.rapat_pimpinan, rapat.uraian_pimpinan)}
-                            ${renderQuestion(4, 'Apakah ada rapat bidang (KSB dengan bidang tertentu)?', rapat.rapat_bidang, rapat.uraian_bidang)}
-                            ${renderQuestion(5, 'Apakah ada rapat bersama KDD?', rapat.rapat_kdd, rapat.uraian_kdd)}
-                            ${renderQuestion(6, 'Apakah ada rapat dengan anggota Dewan atau fraksi PKS?', rapat.rapat_pks, rapat.uraian_pks)}
+                            ${renderQuestion(1, 'Apakah ada rapat DPTW/DPTD?', rapat.rapat_dptd, rapat.uraian_dptd)}
+                            ${renderQuestion(2, 'Apakah ada rapat pimpinan Inti (PI) (KSB dan BKAP)?', rapat.rapat_pimpinan, rapat.uraian_pimpinan)}
+                            ${renderQuestion(3, 'Apakah ada rapat PH DPW/DPD (KSB & KABID)?', rapat.rapat_phdpd, rapat.uraian_phdpd)}
+                            ${renderQuestion(4, 'Apakah ada rapat internal bidang atau lintas bidang (cluster)?', rapat.rapat_bidang, rapat.uraian_bidang)}
+                            ${renderQuestion(5, 'Apakah ada rapat Dapil/BPD/BPC?', rapat.rapat_kdd, rapat.uraian_kdd)}
+                            ${renderQuestion(6, 'Apakah ada rapat dengan fraksi PKS?', rapat.rapat_pks, rapat.uraian_pks)}
                         </div>
                     </div>
                 </div>

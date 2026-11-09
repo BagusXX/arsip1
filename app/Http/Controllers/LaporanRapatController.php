@@ -17,7 +17,13 @@ class LaporanRapatController extends Controller
             $bulan = Carbon::now()->format('Y-m');
         }
 
+        $user = auth()->user();
         $daerahId = $request->query('daerah');
+
+        // User biasa hanya bisa lihat daerah mereka
+        if (!$user->is_main_admin) {
+            $daerahId = $user->daerah_id;
+        }
 
         $baseQuery = Rapat::query()->where('bulan', $bulan)->with(['user', 'daerah']);
 
@@ -36,7 +42,12 @@ class LaporanRapatController extends Controller
             ->paginate(20)
             ->withQueryString();
 
-        $daerahs = Daerah::orderBy('nama')->get();
+        // Admin bisa lihat semua daerah, user biasa hanya daerah mereka
+        if ($user->is_main_admin) {
+            $daerahs = Daerah::orderBy('nama')->get();
+        } else {
+            $daerahs = Daerah::where('id', $user->daerah_id)->get();
+        }
 
         // compute readable bulan label
         try {
